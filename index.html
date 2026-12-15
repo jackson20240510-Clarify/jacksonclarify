@@ -2,295 +2,1829 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="朱毋我、朱毋我現職、朱毋我校長、朱毋我真相、朱毋我事件始末。依據司法處分書、懲戒判決及相關紀錄，整理案件脈絡與十三項爭議，提供資料查閱。">
-<meta name="keywords" content="朱毋我,朱毋我現職,朱毋我校長,朱毋我真相,朱毋我事件始末,人本,不起訴處分,懲戒法院">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="朱毋我、朱毋我校長、朱毋我真相、朱毋我事件始末。依據三份檢察官不起訴處分書、監察院彈劾爭議與懲戒法院十三項謬誤判決，完整整理事件真相與資料查閱。">
+<meta name="keywords" content="朱毋我,朱毋我校長,朱毋我真相,朱毋我事件始末,人本,不起訴處分,懲戒法院">
 <meta name="theme-color" content="#F7F5F0">
-<title>朱毋我 朱毋我校長 朱毋我真相 朱毋我事件始末 朱毋我 人本 朱毋我 現職</title>
+<title>朱毋我 朱毋我校長 朱毋我真相 朱毋我事件始末 朱毋我 人本</title>
 <style>
+/* =========================================
+   CSS 變數管理（大地色系 / 書卷米色風格）
+   ========================================= */
 :root{
-  --bg:#F7F5F0;--paper:#FFFFFF;--linen:#EFECE6;--line:#E2DDD5;
-  --ink:#2C2A29;--muted:#6E6A63;--terra:#C86D51;--olive:#5C6B54;
-  --caramel:#A67B5B;--shadow:0 10px 30px rgba(44,42,41,.05);
+  --bg:#F7F5F0;
+  --paper:#FFFFFF;
+  --linen:#EFECE6;
+  --line:#E2DDD5;
+  --ink:#2C2A29;
+  --muted:#5E5A53;
+  --terra:#C86D51;
+  --terra-dark:#A9553B;
+  --olive:#5C6B54;
+  --olive-dark:#46533F;
+  --caramel:#A67B5B;
+  --dark-surface:#2F2A26;
+  --shadow:0 10px 30px rgba(44,42,41,.06);
+  --shadow-lg:0 18px 42px rgba(44,42,41,.12);
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --sans:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;
-  --width:1160px;--radius:11px;
+  --width:1180px;
+  --radius:12px;
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.9 var(--sans);letter-spacing:.025em}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:20px/1.9 var(--sans);
+  letter-spacing:.025em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
 a{color:inherit;text-decoration:none}
-button{font:inherit}
-.container{width:min(var(--width),calc(100% - 44px));margin:auto}
-h1,h2,h3{font-family:var(--serif);line-height:1.4;letter-spacing:.045em}
-h1{font-size:clamp(2.6rem,6vw,5rem);margin:18px 0}
-h2{font-size:clamp(1.8rem,3.5vw,2.65rem);margin:0 0 14px}
-h3{font-size:1.2rem;margin:0 0 8px}
-p{margin:0 0 15px}
-.kicker{font-size:.76rem;letter-spacing:.2em;color:var(--olive);font-weight:700}
+button{font:inherit;cursor:pointer}
+img{max-width:100%;height:auto;display:block}
+.container{width:min(var(--width),calc(100% - 40px));margin:auto}
+
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.4;letter-spacing:.045em}
+h1{font-size:clamp(2.8rem,6.2vw,5.2rem);margin:16px 0}
+h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:0 0 14px}
+h3{font-size:1.35rem;margin:0 0 10px}
+p{margin:0 0 16px}
+.kicker{font-size:.9rem;letter-spacing:.15em;color:var(--olive);font-weight:700}
 .muted{color:var(--muted)}
-/* 中央菱形・雙側細線的典雅分隔線 */
-.ornament{display:flex;align-items:center;gap:14px;width:min(340px,76%);margin:30px auto;color:var(--caramel)}
-.ornament:before,.ornament:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--caramel))}
+
+/* 中央菱形・雙側細線分隔線 */
+.ornament{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:min(340px,76%);
+  margin:28px auto;
+  color:var(--caramel);
+}
+.ornament:before,.ornament:after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:linear-gradient(90deg,transparent,var(--caramel));
+}
 .ornament:after{transform:scaleX(-1)}
 .ornament span{font-size:13px}
-.header{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{font:700 1.08rem var(--serif);letter-spacing:.08em}
-.logo small{display:block;font: .63rem var(--sans);letter-spacing:.18em;color:var(--muted);margin-top:3px}
-.navlinks{display:flex;gap:23px;align-items:center;color:var(--muted);font-size:.87rem}
-.navlinks a{transition:color .3s}
-.navlinks a:hover{color:var(--terra)}
-.navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border-radius:9px;background:var(--olive);border:1px solid var(--olive);color:#fff;font-weight:650;font-size:.9rem;transition:all .3s ease}
-.navbtn:hover,.btn:hover{background:#485642;transform:translateY(-2px);box-shadow:var(--shadow)}
-.menu{display:none;background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink)}
-.hero{position:relative;overflow:hidden;padding:112px 0 100px;background:radial-gradient(ellipse at 84% 18%,rgba(198,109,81,.11),transparent 34%),linear-gradient(135deg,#FAF8F5,#F0ECE4);border-bottom:1px solid var(--line)}
-.hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(166,123,91,.2);border-radius:50%;right:-170px;bottom:-260px;box-shadow:0 0 0 35px rgba(166,123,91,.035),0 0 0 75px rgba(166,123,91,.025)}
-.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:center;position:relative;z-index:1}
-.hero-copy{max-width:760px}
-.hero h1 em{font-style:normal;color:var(--terra)}
-.lead{font-size:1.08rem;color:var(--muted);max-width:700px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn.outline{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.outline:hover{background:#fff;border-color:var(--caramel)}
-.hero-aside{background:rgba(255,255,255,.76);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
-.stat{font:600 2.7rem/1.15 var(--serif);color:var(--terra)}
-.hero-aside p{color:var(--muted);font-size:.9rem;margin:5px 0 17px}
-.hero-aside hr{border:0;border-top:1px solid var(--line);margin:17px 0}
-.section{padding:88px 0}
-.section.soft{background:var(--linen);border-block:1px solid var(--line)}
-.section-head{text-align:center;max-width:780px;margin:0 auto 42px}
-.section-head p{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:27px;box-shadow:var(--shadow);transition:all .3s ease}
-.card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(44,42,41,.08)}
-.card-icon{width:42px;height:42px;border-radius:9px;background:var(--linen);color:var(--olive);display:grid;place-items:center;font-weight:700;margin-bottom:18px}
-.card p{color:var(--muted);font-size:.93rem;margin:0}
-.timeline{max-width:850px;margin:auto;position:relative}
-.timeline:before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:1px;background:#CDBEAD}
-.event{position:relative;padding:0 0 27px 54px}
-.event:before{content:"";position:absolute;left:8px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--terra);border:3px solid var(--bg);box-shadow:0 0 0 1px #CDBEAD}
-.event time{font-size:.82rem;color:var(--caramel);font-weight:700;letter-spacing:.08em}
-.event h3{margin:3px 0 5px}.event p{color:var(--muted);margin:0}
-.doclist{max-width:930px;margin:auto;display:grid;gap:14px}
-.doc{display:flex;gap:17px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;transition:all .3s}
-.doc:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#D3C5B6}
-.docnum{flex:0 0 40px;height:40px;border-radius:8px;background:#F4EAE2;color:var(--terra);display:grid;place-items:center;font-weight:700}
-.doc h3{font:700 1rem var(--sans);margin:0 0 3px}
-.doc p{font-size:.88rem;color:var(--muted);margin:0}
-.doclink{margin-left:auto;white-space:nowrap;color:var(--olive);font-size:.87rem;font-weight:700}
-.callout{max-width:930px;margin:20px auto 0;padding:16px 19px;border-left:3px solid var(--caramel);background:#F8F2EA;color:#62564B;border-radius:0 8px 8px 0;font-size:.9rem}
-.issuegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-details.issue{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.issue summary{cursor:pointer;list-style:none;padding:18px 20px;display:flex;align-items:center;gap:13px;font-weight:700}
-.issue summary::-webkit-details-marker{display:none}
-.issue summary:after{content:"＋";margin-left:auto;color:var(--terra);font-size:1.15rem}
-.issue[open] summary:after{content:"－"}
-.issue-no{font:600 1.15rem var(--serif);color:var(--caramel)}
-.issue-body{padding:0 21px 21px;color:var(--muted);font-size:.91rem}
-.issue-body p{margin:9px 0 0}
-.issue-body strong{color:var(--ink)}
-.panel{background:var(--ink);color:#F8F5EF;border-radius:var(--radius);padding:36px;display:flex;align-items:center;justify-content:space-between;gap:28px}
-.panel p{color:#D2CBC1;margin:0}
-.panel .btn{background:var(--terra);border-color:var(--terra);white-space:nowrap}
-.panel .btn:hover{background:#B65E44}
-.quote{max-width:850px;margin:0 auto;text-align:center;font:1.6rem/1.7 var(--serif);color:#51483F}
-.footer{background:#EDE9E1;border-top:1px solid var(--line);padding:45px 0 25px}
-.footerrow{display:flex;justify-content:space-between;gap:28px}
-.footerrow p{max-width:700px;color:var(--muted);font-size:.85rem}
-.copyright{border-top:1px solid #DCD5CA;margin-top:24px;padding-top:16px;color:#81796F;font-size:.78rem}
-.top{position:fixed;right:20px;bottom:20px;width:43px;height:43px;border-radius:50%;background:var(--olive);color:white;display:grid;place-items:center;box-shadow:var(--shadow)}
-@media(max-width:850px){
- .hero-grid{grid-template-columns:1fr;gap:30px}.hero-aside{max-width:540px}
- .cards{grid-template-columns:1fr}.issuegrid{grid-template-columns:1fr}
- .menu{display:block}.navbtn{display:none}
- .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:18px 24px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
- .navlinks.show{display:flex}
-}
-@media(max-width:560px){
- .container{width:calc(100% - 30px)}.section{padding:66px 0}.hero{padding:75px 0 68px}
- .doc{align-items:flex-start}.doclink{font-size:.8rem}.panel,.footerrow{flex-direction:column;align-items:flex-start}
- .panel{padding:27px}
-}
 
-/* 長者友善閱讀：整體放大字級、加強行距與互動區域 */
-body{font-size:20px;line-height:1.9}
-h1{font-size:clamp(3rem,6.5vw,5.4rem)}
-h2{font-size:clamp(2.1rem,3.8vw,3rem)}
-h3{font-size:1.35rem}
-.kicker{font-size:.9rem;letter-spacing:.14em}
-.navlinks{font-size:1rem}
-.logo{font-size:1.2rem}
-.logo small{font-size:.78rem}
-.navbtn,.btn{font-size:1.05rem;padding:14px 23px;min-height:50px}
-.lead{font-size:1.25rem;line-height:1.95}
-.hero-aside p{font-size:1.08rem}
-.section-head p{font-size:1.08rem;line-height:1.9}
-.card{padding:31px}
-.card h3{font-size:1.4rem}
-.card p{font-size:1.08rem;line-height:1.9}
-.event time{font-size:1rem}
-.event h3{font-size:1.4rem}
-.event p{font-size:1.08rem;line-height:1.9}
-.doc{padding:23px 25px}
-.doc h3{font-size:1.2rem;line-height:1.6}
-.doc p{font-size:1.05rem;line-height:1.8}
-.doclink{font-size:1rem}
-.callout{font-size:1.05rem;line-height:1.9;padding:20px 23px}
-.issue summary{font-size:1.08rem;line-height:1.7;padding:21px 23px}
-.issue-no{font-size:1.3rem}
-.issue-body{font-size:1.05rem;line-height:2;padding:0 24px 24px}
-.panel p{font-size:1.08rem;line-height:1.9}
-.quote{font-size:1.85rem;line-height:1.9}
-.footerrow p{font-size:1rem;line-height:1.9}
-.copyright{font-size:.92rem;line-height:1.8}
-.top{width:52px;height:52px;font-size:1.2rem}
-.menu{font-size:1rem;padding:10px 15px}
-@media(max-width:560px){
- body{font-size:19px;line-height:1.9}
- .container{width:calc(100% - 32px)}
- .section{padding:66px 0}
- .hero{padding:72px 0 66px}
- .lead{font-size:1.15rem}
- .doc{padding:19px 16px;gap:12px}
- .doc h3{font-size:1.08rem}
- .doc p{font-size:1rem}
- .doclink{font-size:.92rem}
- .issue summary{font-size:1rem;padding:19px 16px}
- .issue-body{font-size:1rem;padding:0 18px 20px}
- .quote{font-size:1.45rem}
- .footerrow p{font-size:.96rem}
+/* =========================================
+   置頂影音焦點列
+   ========================================= */
+.featured-video{
+  background:#3B342F;
+  color:#F8F5EF;
+  border-bottom:1px solid rgba(255,255,255,.14);
 }
-
-
-/* 影音焦點置頂與主標副標 */
-.featured-video{background:#3B342F;color:#F8F5EF;border-bottom:1px solid rgba(255,255,255,.14)}
-.featured-video-inner{min-height:58px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.featured-label{font-size:.86rem;letter-spacing:.12em;color:#D9B49C;border:1px solid rgba(217,180,156,.45);padding:4px 10px;border-radius:4px}
-.featured-video a{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:#FFF;text-decoration:none}
+.featured-video-inner{
+  min-height:58px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-top:10px;
+  padding-bottom:10px;
+}
+.featured-label{
+  font-size:.86rem;
+  letter-spacing:.12em;
+  color:#E7C3AA;
+  border:1px solid rgba(231,195,170,.45);
+  padding:4px 10px;
+  border-radius:6px;
+  font-weight:700;
+}
+.featured-video a{
+  font-family:var(--serif);
+  font-size:1.25rem;
+  font-weight:700;
+  color:#FFF;
+}
 .featured-video a:hover{text-decoration:underline;color:#F0C9B4}
 .featured-hint{font-size:.9rem;color:#D8D0C8}
-.hero-subtitle{margin:12px 0 22px;color:var(--terra);font-family:var(--serif);font-size:clamp(1.5rem,2.5vw,2rem);font-weight:700;letter-spacing:.04em}
-@media(max-width:560px){.featured-video-inner{gap:8px;padding-top:11px;padding-bottom:11px}.featured-video a{font-size:1.12rem}.featured-hint{width:100%;padding-left:2px}.hero-subtitle{font-size:1.4rem}}
 
+/* =========================================
+   導覽列
+   ========================================= */
+.header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(247,245,240,.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{font:700 1.2rem var(--serif);letter-spacing:.08em}
+.logo-main-row{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.click-me-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2px 10px;
+  border-radius:999px;
+  background:var(--terra);
+  color:#FFFFFF;
+  font:700 .78rem/1.4 var(--sans);
+  letter-spacing:.06em;
+  box-shadow:0 4px 12px rgba(200,109,81,.28);
+  transition:all .24s ease;
+}
+.logo:hover .click-me-pill{
+  background:var(--terra-dark);
+  transform:translateY(-1px);
+}
+.logo small{
+  display:block;
+  font:.75rem var(--sans);
+  letter-spacing:.16em;
+  color:var(--muted);
+  margin-top:2px;
+}
+.navlinks{
+  display:flex;
+  gap:22px;
+  align-items:center;
+  color:var(--muted);
+  font-size:1rem;
+  font-weight:500;
+}
+.navlinks a{transition:color .25s ease}
+.navlinks a:hover{color:var(--terra)}
+.navbtn,.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 22px;
+  min-height:50px;
+  border-radius:10px;
+  background:var(--terra);
+  border:1px solid var(--terra);
+  color:#fff;
+  font-weight:700;
+  font-size:1.02rem;
+  transition:all .28s ease;
+}
+.navbtn:hover,.btn:hover{
+  background:var(--terra-dark);
+  border-color:var(--terra-dark);
+  transform:translateY(-2px);
+  box-shadow:var(--shadow);
+}
+.btn.olive{background:var(--olive);border-color:var(--olive)}
+.btn.olive:hover{background:var(--olive-dark);border-color:var(--olive-dark)}
+.btn.outline{background:transparent;color:var(--ink);border:1.5px solid var(--caramel)}
+.btn.outline:hover{background:#fff;border-color:var(--terra);color:var(--terra)}
+.menu{
+  display:none;
+  background:transparent;
+  border:1.5px solid var(--line);
+  border-radius:8px;
+  padding:9px 15px;
+  color:var(--ink);
+  font-size:1rem;
+}
+
+/* =========================================
+   主視覺 Hero 區
+   ========================================= */
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:96px 0 88px;
+  background:radial-gradient(ellipse at 84% 18%,rgba(200,109,81,.12),transparent 36%),linear-gradient(135deg,#FAF8F5,#EFEAE0);
+  border-bottom:1px solid var(--line);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:440px;
+  height:440px;
+  border:1px solid rgba(166,123,91,.22);
+  border-radius:50%;
+  right:-170px;
+  bottom:-260px;
+  box-shadow:0 0 0 35px rgba(166,123,91,.04),0 0 0 75px rgba(166,123,91,.025);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.28fr .72fr;
+  gap:48px;
+  align-items:center;
+  position:relative;
+  z-index:1;
+}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero-title-link{
+  display:inline-block;
+  transition:transform .24s ease;
+}
+.hero-title-link:hover{
+  transform:translateY(-2px);
+}
+.hero-click-me{
+  display:inline-flex;
+  align-items:center;
+  vertical-align:middle;
+  gap:6px;
+  margin-left:10px;
+  padding:8px 18px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#D84A30 0%,#B5341E 100%);
+  border:2px solid #F5C469;
+  color:#FFFDF9;
+  font:800 clamp(1.05rem,1.8vw,1.35rem)/1.2 var(--sans);
+  letter-spacing:.08em;
+  box-shadow:0 8px 20px rgba(181,52,30,.28);
+  transition:all .24s ease;
+}
+.hero-title-link:hover .hero-click-me{
+  background:linear-gradient(135deg,#E2563C 0%,#C03922 100%);
+  border-color:#FFE09E;
+  box-shadow:0 12px 26px rgba(181,52,30,.38);
+}
+.hero-subtitle{
+  margin:10px 0 20px;
+  color:var(--terra);
+  font-family:var(--serif);
+  font-size:clamp(1.5rem,2.6vw,2.1rem);
+  font-weight:700;
+  letter-spacing:.04em;
+}
+.lead{font-size:1.2rem;line-height:1.95;color:var(--muted);max-width:700px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;align-items:center}
+
+/* 重點突顯主按鈕（高對比赤紅金邊 + 掃光動態） */
+.btn.btn-spotlight{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#D84A30 0%,#B5341E 100%);
+  border:2px solid #F5C469;
+  color:#FFFDF9;
+  padding:15px 26px;
+  min-height:58px;
+  font-size:1.1rem;
+  letter-spacing:.04em;
+  box-shadow:0 12px 28px rgba(181,52,30,.36),0 0 0 4px rgba(245,196,105,.22);
+}
+.btn.btn-spotlight:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:65%;
+  height:100%;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.35) 50%,transparent 100%);
+  animation:sheen 3.2s ease-in-out infinite;
+  pointer-events:none;
+}
+.btn.btn-spotlight:hover{
+  background:linear-gradient(135deg,#E2563C 0%,#C03922 100%);
+  border-color:#FFE09E;
+  transform:translateY(-3px) scale(1.015);
+  box-shadow:0 16px 34px rgba(181,52,30,.46),0 0 0 5px rgba(245,196,105,.35);
+}
+.btn-tag-hot{
+  display:inline-flex;
+  align-items:center;
+  background:#F5C469;
+  color:#2B1D14;
+  font-size:.78rem;
+  font-weight:800;
+  padding:2px 8px;
+  border-radius:999px;
+  letter-spacing:.06em;
+}
+.btn-arrow-bounce{
+  display:inline-block;
+  animation:arrowNudge 1.6s ease-in-out infinite;
+}
+
+/* Hero 右側高對比焦點動態卡片 */
+.hero-aside{
+  position:relative;
+  background:linear-gradient(155deg,#261F1C 0%,#3A2B24 100%);
+  color:#FAF6F0;
+  border:2px solid rgba(245,196,105,.55);
+  border-top:6px solid #F5C469;
+  border-radius:16px;
+  padding:26px 26px 24px;
+  box-shadow:0 20px 46px rgba(38,31,28,.26),0 0 0 1px rgba(255,255,255,.06) inset;
+  overflow:hidden;
+}
+.hero-aside:before{
+  content:"";
+  position:absolute;
+  top:-60px;
+  right:-60px;
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(245,196,105,.2),transparent 70%);
+  pointer-events:none;
+}
+.aside-live-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(245,196,105,.16);
+  border:1px solid rgba(245,196,105,.5);
+  color:#FFE09E;
+  font-size:.86rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  padding:5px 12px;
+  border-radius:999px;
+  margin-bottom:14px;
+}
+.live-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#F5C469;
+  box-shadow:0 0 0 0 rgba(245,196,105,.75);
+  animation:dotPulse 1.8s ease-out infinite;
+}
+
+/* 動態 SVG 司法文書插圖區 */
+.doc-graphic-stage{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(245,196,105,.24);
+  border-radius:12px;
+  padding:12px 10px 8px;
+  margin-bottom:16px;
+}
+.doc-graphic-svg{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.svg-doc-1{animation:floatDoc 3.6s ease-in-out infinite}
+.svg-doc-2{animation:floatDoc 3.6s ease-in-out .45s infinite}
+.svg-doc-3{animation:floatDoc 3.6s ease-in-out .9s infinite}
+.svg-pulse-ring{
+  transform-origin:222px 64px;
+  animation:pulseRing 2.4s ease-out infinite;
+}
+.svg-pulse-ring-2{
+  transform-origin:222px 64px;
+  animation:pulseRing 2.4s ease-out 1.2s infinite;
+}
+.svg-seal-badge{
+  transform-origin:222px 64px;
+  animation:sealBreath 2.8s ease-in-out infinite;
+}
+
+.stat-row{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  margin-bottom:6px;
+}
+.stat{font:700 2.5rem/1.05 var(--serif);color:#F5C469}
+.hero-aside .stat-row strong{color:#FFFFFF;font-size:1.18rem}
+.hero-aside p{color:#DED5CB;font-size:.98rem;line-height:1.75;margin:0 0 16px}
+.hero-aside hr{border:0;border-top:1px solid rgba(245,196,105,.22);margin:18px 0 14px}
+
+/* 卡片內醒目金色大按鈕 */
+.hero-aside-cta{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  padding:14px 18px;
+  min-height:54px;
+  border-radius:11px;
+  background:linear-gradient(135deg,#F6C973 0%,#E39D35 100%);
+  color:#261A12;
+  font-weight:800;
+  font-size:1.05rem;
+  box-shadow:0 10px 24px rgba(227,157,53,.35);
+  transition:all .26s ease;
+}
+.hero-aside-cta:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:65%;
+  height:100%;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.5) 50%,transparent 100%);
+  animation:sheen 3.2s ease-in-out .8s infinite;
+  pointer-events:none;
+}
+.hero-aside-cta:hover{
+  background:linear-gradient(135deg,#FFE09E 0%,#F0B14A 100%);
+  transform:translateY(-2px);
+  box-shadow:0 14px 30px rgba(227,157,53,.48);
+}
+
+/* 三份處分書直達小按鈕列 */
+.hero-doc-pills{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:12px;
+}
+.hero-doc-pill{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:8px 6px;
+  border-radius:9px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(245,196,105,.32);
+  color:#FFF6E8;
+  font-size:.82rem;
+  font-weight:700;
+  line-height:1.35;
+  text-align:center;
+  transition:all .22s ease;
+}
+.hero-doc-pill small{
+  font-size:.74rem;
+  color:#F5C469;
+  font-weight:600;
+}
+.hero-doc-pill:hover{
+  background:rgba(216,74,48,.88);
+  border-color:#FFE09E;
+  transform:translateY(-2px);
+}
+.hero-sub-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  color:#E6DCD2;
+  font-size:.94rem;
+  font-weight:600;
+  padding:6px 4px 0;
+  transition:color .22s ease;
+}
+.hero-sub-link:hover{color:#FFE09E}
+.hero-sub-link strong{color:#F5C469;font-family:var(--serif);font-size:1.25rem;margin-right:6px}
+
+/* 動態關鍵幀 */
+@keyframes sheen{
+  0%,58%{left:-120%}
+  100%{left:140%}
+}
+@keyframes dotPulse{
+  0%{box-shadow:0 0 0 0 rgba(245,196,105,.8)}
+  70%{box-shadow:0 0 0 9px rgba(245,196,105,0)}
+  100%{box-shadow:0 0 0 0 rgba(245,196,105,0)}
+}
+@keyframes floatDoc{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@keyframes pulseRing{
+  0%{transform:scale(.85);opacity:.85}
+  100%{transform:scale(1.48);opacity:0}
+}
+@keyframes sealBreath{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+@keyframes arrowNudge{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(4px,-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn.btn-spotlight:before,.hero-aside-cta:before,.live-dot,
+  .svg-doc-1,.svg-doc-2,.svg-doc-3,.svg-pulse-ring,.svg-pulse-ring-2,
+  .svg-seal-badge,.btn-arrow-bounce{animation:none !important}
+}
+
+/* =========================================
+   通用章節樣式
+   ========================================= */
+.section{padding:84px 0}
+.section.soft{background:var(--linen);border-block:1px solid var(--line)}
+.section-head{text-align:center;max-width:820px;margin:0 auto 44px}
+.section-head p{color:var(--muted);font-size:1.08rem;line-height:1.9}
+
+/* =========================================
+   【重點強化】三份檢察官不起訴處分書焦點區塊
+   ========================================= */
+.docs-spotlight{
+  background:linear-gradient(180deg,#2F2A26 0%,#3B332E 100%);
+  color:#F8F5EF;
+  border-block:4px solid var(--terra);
+  position:relative;
+  overflow:hidden;
+}
+.docs-spotlight:before{
+  content:"";
+  position:absolute;
+  top:-120px;
+  left:50%;
+  transform:translateX(-50%);
+  width:780px;
+  height:320px;
+  background:radial-gradient(ellipse,rgba(200,109,81,.22),transparent 70%);
+  pointer-events:none;
+}
+.docs-spotlight .container{position:relative;z-index:1}
+.docs-spotlight .kicker{color:#F0B99B}
+.docs-spotlight h2{color:#FFFFFF}
+.docs-spotlight .section-head p{color:#DED7CE}
+
+.spotlight-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(200,109,81,.2);
+  border:1px solid rgba(240,185,155,.55);
+  color:#FAD7C3;
+  padding:6px 16px;
+  border-radius:999px;
+  font-size:.95rem;
+  font-weight:700;
+  margin-bottom:14px;
+}
+
+/* 三欄高點擊誘因處分書卡片 */
+.prosecutor-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  margin-bottom:46px;
+}
+.prosecutor-card{
+  display:flex;
+  flex-direction:column;
+  background:#FFFFFF;
+  color:var(--ink);
+  border:2px solid #E8DFD4;
+  border-top:6px solid var(--terra);
+  border-radius:14px;
+  padding:26px 24px 24px;
+  box-shadow:0 16px 38px rgba(0,0,0,.22);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+  position:relative;
+}
+.prosecutor-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 24px 50px rgba(0,0,0,.32);
+  border-color:#F0B99B;
+}
+.prosecutor-card.highlight{
+  border-top-color:#D97736;
+  background:linear-gradient(180deg,#FFFDFB 0%,#FFF8F2 100%);
+}
+.p-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+.p-step{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:#F9EAE3;
+  color:var(--terra-dark);
+  font-weight:800;
+  font-size:.9rem;
+  padding:5px 12px;
+  border-radius:8px;
+}
+.p-tag{
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--olive);
+  background:#EEF2EC;
+  padding:4px 10px;
+  border-radius:6px;
+}
+.prosecutor-card h3{
+  font-size:1.32rem;
+  color:var(--ink);
+  margin:0 0 8px;
+  line-height:1.45;
+}
+.p-case-no{
+  font-family:var(--serif);
+  font-size:1.08rem;
+  font-weight:700;
+  color:var(--terra);
+  margin-bottom:14px;
+  padding-bottom:12px;
+  border-bottom:1px dashed var(--line);
+}
+.p-summary{
+  font-size:1rem;
+  line-height:1.8;
+  color:var(--muted);
+  margin:0 0 22px;
+  flex:1;
+}
+.p-cta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--terra);
+  color:#FFFFFF;
+  padding:13px 18px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:1.02rem;
+  transition:background .25s ease;
+}
+.prosecutor-card:hover .p-cta{
+  background:var(--terra-dark);
+}
+.p-cta-arrow{
+  font-size:1.2rem;
+  transition:transform .25s ease;
+}
+.prosecutor-card:hover .p-cta-arrow{
+  transform:translate(3px,-2px);
+}
+
+/* 處分書關鍵影本證據畫廊（4張圖片） */
+.evidence-block-title{
+  text-align:center;
+  margin:10px 0 26px;
+}
+.evidence-block-title h3{
+  color:#FFF;
+  font-size:1.55rem;
+  margin-bottom:8px;
+}
+.evidence-block-title p{
+  color:#D7CFC6;
+  font-size:1.02rem;
+  margin:0;
+}
+.evidence-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+.evidence-card{
+  background:#FAF8F5;
+  color:var(--ink);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,.22);
+  display:flex;
+  flex-direction:column;
+  transition:transform .25s ease;
+}
+.evidence-card:hover{transform:translateY(-4px)}
+.evidence-img-wrap{
+  position:relative;
+  background:#ECE8E0;
+  cursor:zoom-in;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.evidence-img-wrap img{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  background:#F4F1EA;
+  transition:transform .3s ease;
+}
+.evidence-img-wrap:hover img{transform:scale(1.02)}
+.zoom-pill{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  background:rgba(44,42,41,.82);
+  color:#FFF;
+  font-size:.82rem;
+  padding:5px 11px;
+  border-radius:999px;
+  pointer-events:none;
+}
+.evidence-caption{
+  padding:18px 20px 20px;
+  font-size:1rem;
+  line-height:1.75;
+}
+.evidence-source{
+  display:inline-block;
+  font-size:.84rem;
+  font-weight:700;
+  color:var(--terra-dark);
+  background:#F8EAE3;
+  padding:3px 10px;
+  border-radius:6px;
+  margin-bottom:8px;
+}
+.evidence-caption p{margin:0;font-weight:600;color:var(--ink)}
+
+/* =========================================
+   事件始末（7 大章節敘事卡片）
+   ========================================= */
+.story-lead-box{
+  background:#FFF;
+  border:1.5px solid rgba(200,109,81,.35);
+  border-left:6px solid var(--terra);
+  border-radius:12px;
+  padding:28px 30px;
+  margin-bottom:32px;
+  box-shadow:var(--shadow);
+}
+.story-lead-box h3{
+  color:var(--terra);
+  font-size:1.5rem;
+  margin-bottom:10px;
+}
+.story-lead-box p{margin:0;font-size:1.12rem;line-height:1.95}
+
+.story-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+.story-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:var(--shadow);
+  transition:all .28s ease;
+}
+.story-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-lg);
+  border-color:#D5C5B5;
+}
+.story-card-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+.card-icon{
+  flex:0 0 44px;
+  height:44px;
+  border-radius:10px;
+  background:var(--linen);
+  color:var(--olive);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-family:var(--serif);
+}
+.story-card h3{margin:0;font-size:1.32rem;color:var(--ink)}
+.story-card p{color:var(--muted);font-size:1.05rem;line-height:1.9;margin:0 0 12px}
+.story-card p:last-child{margin-bottom:0}
+
+.story-closing{
+  margin-top:34px;
+  background:linear-gradient(135deg,#F8EFE9,#F3E6DC);
+  border:1.5px solid rgba(200,109,81,.4);
+  border-radius:14px;
+  padding:28px 32px;
+  text-align:center;
+  font-family:var(--serif);
+  font-size:clamp(1.28rem,2.4vw,1.65rem);
+  font-weight:700;
+  color:var(--terra-dark);
+  line-height:1.7;
+}
+
+/* =========================================
+   監察院彈劾爭議（文圖並陳）
+   ========================================= */
+.impeach-layout{
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  gap:32px;
+  align-items:start;
+}
+.impeach-doc-frame{
+  background:#FFF;
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.impeach-doc-frame .evidence-img-wrap img{
+  aspect-ratio:auto;
+  max-height:560px;
+  margin:auto;
+}
+.impeach-doc-note{
+  padding:16px 20px;
+  background:#FAF8F5;
+  border-top:1px solid var(--line);
+  font-size:.96rem;
+  color:var(--muted);
+}
+.impeach-points{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.impeach-point{
+  background:#FFF;
+  border:1px solid var(--line);
+  border-left:5px solid var(--olive);
+  border-radius:12px;
+  padding:24px 26px;
+  box-shadow:var(--shadow);
+}
+.impeach-point h3{
+  color:var(--olive-dark);
+  font-size:1.28rem;
+  margin-bottom:10px;
+}
+.impeach-point p{
+  margin:0;
+  color:var(--muted);
+  font-size:1.05rem;
+  line-height:1.9;
+}
+
+/* =========================================
+   時間軸
+   ========================================= */
+.timeline{max-width:860px;margin:auto;position:relative}
+.timeline:before{
+  content:"";
+  position:absolute;
+  left:15px;
+  top:8px;
+  bottom:8px;
+  width:2px;
+  background:#CDBEAD;
+}
+.event{position:relative;padding:0 0 28px 54px}
+.event:before{
+  content:"";
+  position:absolute;
+  left:8px;
+  top:9px;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:var(--terra);
+  border:3px solid var(--bg);
+  box-shadow:0 0 0 1px #CDBEAD;
+}
+.event time{font-size:1rem;color:var(--caramel);font-weight:700;letter-spacing:.08em}
+.event h3{margin:4px 0 6px;font-size:1.38rem}
+.event p{color:var(--muted);font-size:1.06rem;margin:0}
+
+/* =========================================
+   懲戒法院十三項爭議
+   ========================================= */
+.case-pills{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:28px;
+}
+.case-pill{
+  background:#FFF;
+  border:1.5px solid var(--caramel);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:1rem;
+  padding:8px 18px;
+  border-radius:999px;
+}
+.issue-controls{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-bottom:16px;
+}
+.issue-ctrl-btn{
+  background:#FFF;
+  border:1px solid var(--line);
+  color:var(--ink);
+  padding:8px 16px;
+  border-radius:8px;
+  font-size:.92rem;
+  font-weight:600;
+  transition:all .2s ease;
+}
+.issue-ctrl-btn:hover{border-color:var(--terra);color:var(--terra)}
+.issuegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+details.issue{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 6px 18px rgba(44,42,41,.04);
+}
+.issue summary{
+  cursor:pointer;
+  list-style:none;
+  padding:20px 22px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-weight:700;
+  font-size:1.08rem;
+  line-height:1.6;
+}
+.issue summary::-webkit-details-marker{display:none}
+.issue summary:after{content:"＋";margin-left:auto;color:var(--terra);font-size:1.25rem;flex-shrink:0}
+.issue[open] summary{border-bottom:1px solid var(--line);background:#FAF8F5}
+.issue[open] summary:after{content:"－"}
+.issue-no{font:700 1.3rem var(--serif);color:var(--caramel);flex-shrink:0}
+.issue-body{padding:18px 24px 24px;color:var(--muted);font-size:1.02rem;line-height:1.95}
+.issue-body p{margin:0 0 12px}
+.issue-body p:last-child{margin-bottom:0}
+.issue-label{
+  display:inline-block;
+  font-weight:700;
+  color:var(--ink);
+  background:var(--linen);
+  padding:2px 10px;
+  border-radius:6px;
+  margin-bottom:6px;
+}
+.issue-label.truth{background:#F8EAE3;color:var(--terra-dark)}
+.issue-body ol{margin:8px 0 0 22px;padding:0}
+.issue-body li{margin-bottom:6px}
+
+/* =========================================
+   影音說明與頁尾
+   ========================================= */
+.panel{
+  background:var(--ink);
+  color:#F8F5EF;
+  border-radius:var(--radius);
+  padding:36px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+}
+.panel p{color:#D2CBC1;font-size:1.06rem;margin:0}
+.quote{
+  max-width:860px;
+  margin:0 auto;
+  text-align:center;
+  font:1.75rem/1.85 var(--serif);
+  color:#51483F;
+}
+.footer{background:#EDE9E1;border-top:1px solid var(--line);padding:46px 0 26px}
+.footerrow{display:flex;justify-content:space-between;gap:28px}
+.footerrow p{max-width:700px;color:var(--muted);font-size:.98rem;line-height:1.85}
+.copyright{
+  border-top:1px solid #DCD5CA;
+  margin-top:24px;
+  padding-top:16px;
+  color:#7A7268;
+  font-size:.9rem;
+}
+.top{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:var(--olive);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:1.25rem;
+  box-shadow:var(--shadow);
+  z-index:40;
+}
+
+/* =========================================
+   圖片放大燈箱 (Lightbox Modal)
+   ========================================= */
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:rgba(28,25,23,.88);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.lightbox.open{display:flex}
+.lightbox-inner{
+  max-width:1040px;
+  width:100%;
+  background:#FAF8F5;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+  position:relative;
+}
+.lightbox-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 20px;
+  background:#2F2A26;
+  color:#FFF;
+}
+.lightbox-title{font-size:1rem;font-weight:700}
+.lightbox-close{
+  background:rgba(255,255,255,.16);
+  border:none;
+  color:#FFF;
+  border-radius:8px;
+  padding:6px 14px;
+  font-size:.95rem;
+  font-weight:700;
+}
+.lightbox-close:hover{background:var(--terra)}
+.lightbox-body{
+  padding:18px;
+  max-height:78vh;
+  overflow:auto;
+  text-align:center;
+  background:#EFECE6;
+}
+.lightbox-body img{
+  margin:auto;
+  border-radius:8px;
+  box-shadow:var(--shadow);
+}
+
+/* =========================================
+   響應式調整 (RWD)
+   ========================================= */
+@media(max-width:980px){
+  .prosecutor-grid{grid-template-columns:1fr}
+  .impeach-layout{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-aside{max-width:100%}
+  .story-grid,.evidence-grid,.issuegrid{grid-template-columns:1fr}
+  .menu{display:block}
+  .navbtn{display:none}
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    background:var(--bg);
+    padding:18px 24px 22px;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .navlinks.show{display:flex}
+}
+@media(max-width:560px){
+  body{font-size:19px}
+  .container{width:calc(100% - 30px)}
+  .section{padding:64px 0}
+  .hero{padding:68px 0 60px}
+  .lead{font-size:1.12rem}
+  .panel,.footerrow{flex-direction:column;align-items:flex-start}
+  .panel{padding:26px}
+  .quote{font-size:1.4rem}
+  .story-lead-box,.story-card,.impeach-point{padding:22px 20px}
+  .featured-video-inner{gap:8px}
+  .featured-video a{font-size:1.12rem}
+  .featured-hint{width:100%}
+}
 </style>
 </head>
 <body>
-<div class="featured-video"><div class="container featured-video-inner"><span class="featured-label">影音焦點</span><a href="https://youtube.com/channel/UCyUEMS1bfL59_pFLlleUZZg?si=cUS6a-pYydsMBfI7" target="_blank" rel="noopener noreferrer">《真相－孩子怎麼死的》</a><span class="featured-hint">點選前往影音頻道觀看</span></div></div>
+
+<!-- 置頂影音焦點 -->
+<div class="featured-video">
+  <div class="container featured-video-inner">
+    <span class="featured-label">影音焦點</span>
+    <a href="https://youtube.com/channel/UCyUEMS1bfL59_pFLlleUZZg?si=cUS6a-pYydsMBfI7" target="_blank" rel="noopener noreferrer">《真相－孩子怎麼死的》</a>
+    <span class="featured-hint">點選前往影音頻道觀看完整說明</span>
+  </div>
+</div>
+
+<!-- 導覽列 -->
 <header class="header">
- <div class="container nav">
-  <a class="logo" href="#home">朱毋我校長沉冤真相<small>DOCUMENTS · CONTEXT · CLARIFICATION</small></a>
-  <nav class="navlinks" id="navlinks" aria-label="網站導覽">
-   <a href="#story">事件始末</a><a href="#timeline">案件脈絡</a><a href="#documents">司法文書</a><a href="#issues">十三項爭議</a><a href="#media">影音說明</a>
-  </nav>
-  <a class="navbtn" href="#documents">查閱司法資料</a>
-  <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">選單</button>
- </div>
+  <div class="container nav">
+    <a class="logo" href="https://sites.google.com/view/jacksonclarify/6%E6%87%B2%E6%88%92%E6%B3%95%E9%99%A2%E5%88%A4%E6%B1%BA%E7%88%AD%E9%BB%9E" target="_blank" rel="noopener noreferrer">
+      <span class="logo-main-row">朱毋我校長沉冤真相<span class="click-me-pill">點我 ↗</span></span>
+      <small>DOCUMENTS · CONTEXT · CLARIFICATION</small>
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="網站導覽">
+      <a href="#documents">三份不起訴書</a>
+      <a href="#story">事件始末</a>
+      <a href="#impeachment">監察院彈劾爭議</a>
+      <a href="#issues">十三項謬誤判決</a>
+      <a href="#media">影音說明</a>
+    </nav>
+    <a class="navbtn" href="#documents">閱讀三份不起訴書 ↗</a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">選單</button>
+  </div>
 </header>
+
 <main id="home">
+
+<!-- 主視覺 Hero -->
 <section class="hero">
- <div class="container hero-grid">
-  <div class="hero-copy">
-   <div class="kicker">DOCUMENTED FACTS · CASE HISTORY</div>
-   <h1>朱毋我校長<br><em>沉冤真相</em></h1>
-   <p class="hero-subtitle">「我挺老師有錯嗎？」</p>
-   <p class="lead">從司法處分書、懲戒判決與相關紀錄出發，整理朱毋我校長事件始末。重要資料逐項列示，讓讀者能查閱原始文書、比對不同程序中的事實認定，並理解當事人提出的爭議與說明。</p>
-   <div class="actions"><a class="btn" href="#documents">閱讀三份檢察處分書</a><a class="btn outline" href="#issues">查看十三項判決爭議</a></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="kicker">DOCUMENTED FACTS · CASE HISTORY</div>
+      <h1>
+        <a class="hero-title-link" href="https://sites.google.com/view/jacksonclarify/6%E6%87%B2%E6%88%92%E6%B3%95%E9%99%A2%E5%88%A4%E6%B1%BA%E7%88%AD%E9%BB%9E" target="_blank" rel="noopener noreferrer">
+          朱毋我校長<br><em>沉冤真相</em><span class="hero-click-me">點我 ↗</span>
+        </a>
+      </h1>
+      <p class="hero-subtitle">「我挺老師有錯嗎？」</p>
+      <p class="lead">從三份檢察官不起訴處分書、監察院彈劾案文對照到懲戒法院十三項謬誤判決，完整呈現事件脈絡與關鍵司法原文，讓真相回到原始證據。</p>
+      <div class="actions">
+        <a class="btn btn-spotlight" href="#documents">
+          <span class="btn-tag-hot">關鍵鐵證</span>
+          <span>立即閱讀三份不起訴處分書</span>
+          <span class="btn-arrow-bounce" aria-hidden="true">↗</span>
+        </a>
+        <a class="btn outline" href="#story">了解完整事件始末</a>
+      </div>
+    </div>
+
+    <aside class="hero-aside" aria-label="三份檢察官不起訴處分書重點入口">
+      <div class="aside-live-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>司法三度還原真相・必讀重點</span>
+      </div>
+
+      <!-- 專屬動態 SVG 圖示：三份不起訴處分書與司法印記 -->
+      <div class="doc-graphic-stage" aria-hidden="true">
+        <svg class="doc-graphic-svg" viewBox="0 0 280 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="docPaper" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFDF8"/>
+              <stop offset="100%" stop-color="#EFE6D8"/>
+            </linearGradient>
+            <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFE3A3"/>
+              <stop offset="100%" stop-color="#D98B2B"/>
+            </linearGradient>
+            <linearGradient id="crimsonSeal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E35539"/>
+              <stop offset="100%" stop-color="#A82C19"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 背景柔和光暈 -->
+          <ellipse cx="140" cy="112" rx="115" ry="9" fill="#000000" fill-opacity="0.28"/>
+
+          <!-- 處分書 01 -->
+          <g class="svg-doc-1">
+            <rect x="16" y="24" width="66" height="82" rx="7" fill="url(#docPaper)" stroke="#D9B88C" stroke-width="1.5"/>
+            <rect x="24" y="34" width="32" height="6" rx="3" fill="#C86D51"/>
+            <rect x="24" y="47" width="50" height="4" rx="2" fill="#B8ADA0"/>
+            <rect x="24" y="56" width="44" height="4" rx="2" fill="#B8ADA0"/>
+            <rect x="24" y="65" width="48" height="4" rx="2" fill="#CFC6BA"/>
+            <rect x="24" y="82" width="48" height="14" rx="4" fill="#F8EAE3"/>
+            <text x="48" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#A9422B">01 偵1818</text>
+          </g>
+
+          <!-- 處分書 02 -->
+          <g class="svg-doc-2">
+            <rect x="66" y="16" width="68" height="86" rx="7" fill="url(#docPaper)" stroke="#E3BC7A" stroke-width="1.6"/>
+            <rect x="75" y="27" width="36" height="6" rx="3" fill="#5C6B54"/>
+            <rect x="75" y="40" width="50" height="4" rx="2" fill="#B8ADA0"/>
+            <rect x="75" y="49" width="45" height="4" rx="2" fill="#B8ADA0"/>
+            <rect x="75" y="58" width="48" height="4" rx="2" fill="#CFC6BA"/>
+            <rect x="75" y="76" width="50" height="15" rx="4" fill="#EDF3EA"/>
+            <text x="100" y="87" text-anchor="middle" font-size="8.5" font-weight="700" fill="#46533F">02 偵續260</text>
+          </g>
+
+          <!-- 處分書 03（高檢署關鍵駁回） -->
+          <g class="svg-doc-3">
+            <rect x="118" y="10" width="74" height="92" rx="8" fill="url(#docPaper)" stroke="url(#goldRim)" stroke-width="2.2"/>
+            <rect x="128" y="22" width="44" height="7" rx="3.5" fill="#D84A30"/>
+            <rect x="128" y="36" width="54" height="4.5" rx="2" fill="#9E9386"/>
+            <rect x="128" y="46" width="48" height="4.5" rx="2" fill="#9E9386"/>
+            <rect x="128" y="56" width="52" height="4.5" rx="2" fill="#C4B9AC"/>
+            <rect x="128" y="74" width="54" height="17" rx="4.5" fill="#FDECE6" stroke="#E07C5F" stroke-width="1"/>
+            <text x="155" y="86" text-anchor="middle" font-size="8.5" font-weight="800" fill="#B5341E">03 高檢1567</text>
+          </g>
+
+          <!-- 動態脈衝光環與「三度不起訴」印記 -->
+          <circle class="svg-pulse-ring" cx="222" cy="64" r="32" stroke="#F5C469" stroke-width="2" fill="none"/>
+          <circle class="svg-pulse-ring-2" cx="222" cy="64" r="32" stroke="#E35539" stroke-width="1.8" fill="none"/>
+          <g class="svg-seal-badge">
+            <circle cx="222" cy="64" r="31" fill="url(#crimsonSeal)" stroke="url(#goldRim)" stroke-width="3"/>
+            <circle cx="222" cy="64" r="25" fill="none" stroke="#FFE3A3" stroke-width="1" stroke-dasharray="3 2.5"/>
+            <path d="M212 53L219 60L233 46" stroke="#FFE3A3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="222" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFDF8" letter-spacing="1">不起訴</text>
+            <text x="222" y="86" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFE09E">三度確認</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="stat-row"><span class="stat">03</span><strong>份檢察官不起訴處分書</strong></div>
+      <p>地檢署兩度偵查、高檢署駁回再議，三次確認師長無任何管教不當。</p>
+
+      <a class="hero-aside-cta" href="#documents">
+        <span>立即閱讀三份不起訴處分書</span>
+        <span class="btn-arrow-bounce" aria-hidden="true">↗</span>
+      </a>
+
+      <div class="hero-doc-pills">
+        <a class="hero-doc-pill" href="1.html"><small>處分書 01</small><span>偵字1818</span></a>
+        <a class="hero-doc-pill" href="2.html"><small>處分書 02</small><span>偵續260</span></a>
+        <a class="hero-doc-pill" href="3.html"><small>處分書 03</small><span>高檢1567</span></a>
+      </div>
+
+      <hr>
+      <a class="hero-sub-link" href="#issues">
+        <span><strong>13</strong>項懲戒判決謬誤爭議對照</span>
+        <span>查看 →</span>
+      </a>
+    </aside>
   </div>
-  <aside class="hero-aside">
-   <div class="kicker">本頁核心資料</div>
-   <div class="stat">03</div><p>份檢察機關處分書</p><hr>
-   <div class="stat">13</div><p>項懲戒判決爭議整理</p><hr>
-   <div class="kicker">以原始資料為查證起點</div>
-  </aside>
- </div>
 </section>
 
+<!-- =========================================
+     【重點突顯區塊】三份檢察官不起訴處分書與關鍵影本
+     ========================================= -->
+<section class="section docs-spotlight" id="documents">
+  <div class="container">
+    <div class="section-head">
+      <div class="spotlight-badge">★ 核心司法鐵證・點選即閱去資化原文 ★</div>
+      <div class="kicker">PRIMARY JUDICIAL DOCUMENTS</div>
+      <h2>三份檢察官不起訴處分書</h2>
+      <p>檢察官實地查證通聯、監視器與證人說詞，三度確認師長處理合法合宜。請點選下方任一處分書卡片，直接閱讀完整去識別化原文。</p>
+      <div class="ornament"><span>◆</span></div>
+    </div>
+
+    <!-- 三欄醒目點擊卡片 -->
+    <div class="prosecutor-grid">
+      <a class="prosecutor-card" href="1.html">
+        <div class="p-card-top">
+          <span class="p-step">處分書 01</span>
+          <span class="p-tag">去資化原文</span>
+        </div>
+        <h3>士林地方檢察署<br>不起訴處分書</h3>
+        <div class="p-case-no">107 年度偵字第 1818 號</div>
+        <p class="p-summary">偵查後師長們不起訴處分。檢察官查明並無證據顯示校方剝奪受教權益或有任何過失責任。</p>
+        <span class="p-cta">
+          <span>點選閱讀處分書全文</span>
+          <span class="p-cta-arrow">↗</span>
+        </span>
+      </a>
+
+      <a class="prosecutor-card" href="2.html">
+        <div class="p-card-top">
+          <span class="p-step">處分書 02</span>
+          <span class="p-tag">去資化原文</span>
+        </div>
+        <h3>士林地方檢察署<br>不起訴處分書</h3>
+        <div class="p-case-no">107 年度偵續字第 260 號</div>
+        <p class="p-summary">發回續行偵查後復查，仍無任何證據認定校方有何違法或不當管教，二度為不起訴處分。</p>
+        <span class="p-cta">
+          <span>點選閱讀處分書全文</span>
+          <span class="p-cta-arrow">↗</span>
+        </span>
+      </a>
+
+      <a class="prosecutor-card highlight" href="3.html">
+        <div class="p-card-top">
+          <span class="p-step">處分書 03・關鍵駁回</span>
+          <span class="p-tag">去資化原文</span>
+        </div>
+        <h3>臺灣高等檢察署<br>再議駁回處分書</h3>
+        <div class="p-case-no">109 年度上聲議字第 1567 號</div>
+        <p class="p-summary">明確指出王生死亡原因係王母與其爭吵所致，而非被告；朱校長未有直接往來接觸，更係全然無關，最終駁回再議。</p>
+        <span class="p-cta">
+          <span>點選閱讀高檢署全文</span>
+          <span class="p-cta-arrow">↗</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- 四張高檢署處分書關鍵影本 -->
+    <div class="evidence-block-title">
+      <h3>臺灣高等檢察署（109年度上聲議字第1567號）關鍵原文截圖</h3>
+      <p>點擊任一圖片即可放大清晰檢視螢光筆標註之關鍵司法認定</p>
+    </div>
+
+    <div class="evidence-grid">
+      <figure class="evidence-card">
+        <div class="evidence-img-wrap" data-lightbox data-title="109年上聲議字第1567號：最終刺激來自聲請人（母親），朱校長與此事全然無關">
+          <img src="圖片1.jpg" alt="109年上聲議字第1567號原文截圖一：王生離校後迄返家間係聲請人與其爭吵，被告朱校長未有直接往來接觸更係全然無關" onerror="this.onerror=null;this.src='https://placehold.co/960x540/F4F1EA/5E5A53?text=%E8%AB%8B%E6%94%BE%E5%85%A5%E5%9C%96%E7%89%87+%E5%9C%96%E7%89%871.jpg';">
+          <span class="zoom-pill">🔍 點擊放大</span>
+        </div>
+        <figcaption class="evidence-caption">
+          <span class="evidence-source">資料來源：109年上聲議字第1567號</span>
+          <p>孩子媽媽是聲請人，也是最後將孩子推向自殺生命終點的人；朱毋我身為校長與此事全然無關。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="evidence-card">
+        <div class="evidence-img-wrap" data-lightbox data-title="109年上聲議字第1567號：孩子歷經父親家庭暴力主動尋求導師協助">
+          <img src="圖片2.jpg" alt="109年上聲議字第1567號原文截圖二：106年9月25日王生主動告知導師手臂多處嚴重瘀青係遭父親處罰，導師即通報輔導室並請護理師敷藥" onerror="this.onerror=null;this.src='https://placehold.co/960x540/F4F1EA/5E5A53?text=%E8%AB%8B%E6%94%BE%E5%85%A5%E5%9C%96%E7%89%87+%E5%9C%96%E7%89%872.jpg';">
+          <span class="zoom-pill">🔍 點擊放大</span>
+        </div>
+        <figcaption class="evidence-caption">
+          <span class="evidence-source">資料來源：109年上聲議字第1567號</span>
+          <p>孩子歷經父親家庭暴力，手臂多處嚴重瘀青，主動尋求導師協助，導師隨即通報輔導室並安排護理師查看傷勢及敷藥。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="evidence-card">
+        <div class="evidence-img-wrap" data-lightbox data-title="109年上聲議字第1567號：檢察官認定師長處理得當，其他同學權益亦須重視，家長自身不檢討，卻一昧指責師長">
+          <img src="圖片3.jpg" alt="109年上聲議字第1567號原文截圖三：檢察官認定被告等人依一定程序處置難謂有何疏失，聲請人一再指責他人自身無須檢討" onerror="this.onerror=null;this.src='https://placehold.co/960x540/F4F1EA/5E5A53?text=%E8%AB%8B%E6%94%BE%E5%85%A5%E5%9C%96%E7%89%87+%E5%9C%96%E7%89%873.jpg';">
+          <span class="zoom-pill">🔍 點擊放大</span>
+        </div>
+        <figcaption class="evidence-caption">
+          <span class="evidence-source">資料來源：109年上聲議字第1567號</span>
+          <p>檢察官認定師長處理得當，其他同學權益亦須重視，家長自身不檢討，卻一昧指責師長。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="evidence-card">
+        <div class="evidence-img-wrap" data-lightbox data-title="109年上聲議字第1567號：檢察官指出家長明知孩子病情惡化卻未積極就醫">
+          <img src="圖片4.jpg" alt="109年上聲議字第1567號原文截圖四：檢察官指出王生病情若已惡化，同住家長未立即向醫師反應或採取醫護措施" onerror="this.onerror=null;this.src='https://placehold.co/960x540/F4F1EA/5E5A53?text=%E8%AB%8B%E6%94%BE%E5%85%A5%E5%9C%96%E7%89%87+%E5%9C%96%E7%89%874.jpg';">
+          <span class="zoom-pill">🔍 點擊放大</span>
+        </div>
+        <figcaption class="evidence-caption">
+          <span class="evidence-source">資料來源：109年上聲議字第1567號</span>
+          <p>檢察官指出家長明知孩子病情惡化卻未積極就醫——最後由校長安排老師協助陪同就醫。</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     事件始末（依 docx 完整新增文字編排）
+     ========================================= -->
 <section class="section" id="story">
- <div class="container">
-  <div class="section-head"><div class="kicker">CASE OVERVIEW</div><h2>朱毋我事件始末</h2>
-   <p>以下依據提供的網站資料文件，整理當事人對事件經過的說明。涉及責任歸屬、證據解讀及法律評價之處，均應回到正式司法文書及行政紀錄核對。</p><div class="ornament"><span>◆</span></div>
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">CASE OVERVIEW</div>
+      <h2>朱毋我事件始末</h2>
+      <p>以下完整呈現事件從發生、媒體與人本記者會、檢察官三度調查、監委彈劾到教育局強壓教評會的完整經過。</p>
+      <div class="ornament"><span>◆</span></div>
+    </div>
+
+    <!-- 開篇重點：《真相-孩子怎麼死的》 -->
+    <div class="story-lead-box">
+      <h3>《真相－孩子怎麼死的》</h3>
+      <p>105年12月，臺北市一名國中一年級學生返家途中與媽媽激烈爭吵，隨即在自己住家頂樓跳樓輕生。檢察官調查後證明，導致孩子自殺悲劇的推手竟是⋯<strong>「孩子的母親」</strong>。</p>
+    </div>
+
+    <div class="story-grid">
+      <article class="story-card">
+        <div class="story-card-head">
+          <div class="card-icon">01</div>
+          <h3>《人本基金會記者會捏造死因》</h3>
+        </div>
+        <p>孩子的父母明知是自己斷送了孩子的生命，卻攜手人本基金會召開記者會，將孩子冠上未經鑑定的「特殊生」身分，捏造孩子自殺原因，誣指師長不當管教、長期凌虐並剝奪受教權。</p>
+        <p>他們把照顧孩子的導師、輔導老師、生教組長、學務主任全部拖下水，甚至將校長關心孩子用藥的對話，惡意扭曲為情緒性的「怒斥」，讓「你有病要吃藥」變成羞辱教育人員的順口溜。透過媒體大肆傳播，讓老師與校長百口莫辯，實在惡毒至極！</p>
+      </article>
+
+      <article class="story-card">
+        <div class="story-card-head">
+          <div class="card-icon">02</div>
+          <h3>《教育局息事寧人》</h3>
+        </div>
+        <p>事發當下，教育局迫於輿論壓力，數次發文要求「嚴懲相關教師」，但遭校長斷然拒絕。校長更向教育局提出完整紀錄，包括孩子長期干擾課堂、歷經父親家庭暴力、同儕發生肢體衝突；以及老師們用心輔導、陪同母親帶孩子就醫、協助服藥治療等證據，只為還給老師們清白。</p>
+        <p>不料，教育局在議員及媒體的壓力下，不僅未出面澄清，反而採信媒體編造的不實報導，將未直接接觸學生的無辜校長當作代罪羔羊，祭出「申誡二次」的嚴懲。</p>
+      </article>
+
+      <article class="story-card">
+        <div class="story-card-head">
+          <div class="card-icon">03</div>
+          <h3>《檢察署三次確認孩子真正死因》</h3>
+        </div>
+        <p>接著，孩子的父母趁勝追擊，依據新聞報導向檢察官提出二次再議。檢察官帶著媒體報導與家長的指控內容到校實地查證後，高等檢察署最終認定「師長們沒有任何管教不當」，各項教學與輔導措施皆合法合宜，並再度認定導致悲劇的推手仍然是「孩子的母親」。</p>
+      </article>
+
+      <article class="story-card">
+        <div class="story-card-head">
+          <div class="card-icon">04</div>
+          <h3>《監委以媒體不實報導彈劾校長》</h3>
+        </div>
+        <p>然而，監察委員卻無視檢察官詳細的調查結果，仍採信人本基金會和家長記者會的一面之詞、媒體的驚悚報導內容與違背司法檢察官詳細調查結論的不實指控，對校長提出「彈劾案」並移送懲戒。</p>
+        <p>校長在法庭上為老師們據理力爭，詳述師長的盡心竭力，最終仍不敵懲戒法官的主觀心證。</p>
+      </article>
+
+      <article class="story-card">
+        <div class="story-card-head">
+          <div class="card-icon">05</div>
+          <h3>《懲戒法官無視檢察官調查證據》</h3>
+        </div>
+        <p>懲戒法官的判決內容犯下 13 項謬誤，且懲戒法官不願依法傳喚關鍵證人。在沒有任何證據顯示孩子受師長欺凌的情況下，懲戒法官拿「任用生教組長不當」、「會議紀錄未在3日內完成」、「當年度未修改的性平會組織章程未送校務會議」等行政瑕疵作文章，以「行政督導不周」為由，做出「休職2年」這種完全不符比例原則的嚴厲判決！</p>
+      </article>
+
+      <article class="story-card">
+        <div class="story-card-head">
+          <div class="card-icon">06</div>
+          <h3>《教育局違法強壓教評會屈服》</h3>
+        </div>
+        <p>更荒謬的事情發生在校長卸任後。繼任校長沒有擔當扛住教育局的壓力，教育局混淆「行政責任」與「教師專業」，儘管學校教評會 7 次做出「不同意停聘」的決議並報局核定，依然無法撼動教育局最後一紙違法荒謬的命令公文，強迫教評會更改決議！</p>
+        <p>竟在原任校長的休職處分之外，再違法祭出「教師身分停聘2年」，導致以莫須有事件，前後懲處拖延長達近 4 年。</p>
+      </article>
+    </div>
+
+    <div class="story-closing">
+      《朱毋我校長堅持力挺老師清白，卻換來如此嚴厲的懲罰，試問，朱校長到底有什麼錯？》
+    </div>
   </div>
-  <div class="cards">
-   <article class="card"><div class="card-icon">01</div><h3>學生事件與校方處理</h3><p>文件記載，105 年 12 月學生發生憾事，後續引發校園管教、輔導措施及責任歸屬爭議。校方處理過程與當時掌握的資訊，是理解事件的重要脈絡。</p></article>
-   <article class="card"><div class="card-icon">02</div><h3>媒體報導與監察程序</h3><p>文件提出對記者會說法、媒體報導及監察調查取材的質疑，主張應同時檢視檢察機關已調查的資料及有利證據。</p></article>
-   <article class="card"><div class="card-icon">03</div><h3>懲戒判決與教師身分</h3><p>文件整理懲戒法院判決及教育行政後續處理爭議，核心問題包括行政督導責任、比例原則、證據調查與程序正當性。</p></article>
-  </div>
- </div>
 </section>
 
-<section class="section soft" id="timeline">
- <div class="container">
-  <div class="section-head"><div class="kicker">TIMELINE</div><h2>案件重要脈絡</h2><p>依文件所列年份及案號編排；各程序的確切日期與法律效果，請以原始文書全文為準。</p><div class="ornament"><span>◆</span></div></div>
-  <div class="timeline">
-   <div class="event"><time>105 年 12 月</time><h3>學生發生憾事</h3><p>事件發生後，校園輔導、性平會處理及相關人員責任成為爭議焦點。</p></div>
-   <div class="event"><time>107 年度</time><h3>士林地方檢察署偵查</h3><p>文件列出 107 年度偵字第 1818 號及 107 年度偵續字第 260 號相關處分書。</p></div>
-   <div class="event"><time>109 年度</time><h3>臺灣高等檢察署處分</h3><p>文件列出 109 年度上聲議字第 1567 號處分書，作為理解偵查及再議程序的重要資料。</p></div>
-   <div class="event"><time>111 年度</time><h3>懲戒法院第一審</h3><p>文件列出 111 年度澄字第 5 號判決，並就判決中的十三項事實認定提出不同意見。</p></div>
-   <div class="event"><time>113 年度</time><h3>懲戒法院上訴審</h3><p>文件列出 113 年度澄上字第 1 號判決，相關主張與理由請對照判決全文閱讀。</p></div>
+<!-- =========================================
+     監察院彈劾爭議（新增圖文區塊）
+     ========================================= -->
+<section class="section soft" id="impeachment">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">IMPEACHMENT CONTROVERSY</div>
+      <h2>監察院彈劾引用人本基金會新聞論述</h2>
+      <p>《監察委員以媒體不實報導做為彈劾案由》── 對照監察院公布版彈劾案文與司法調查成果的嚴重落差。</p>
+      <div class="ornament"><span>◆</span></div>
+    </div>
+
+    <div class="impeach-layout">
+      <figure class="impeach-doc-frame">
+        <div class="evidence-img-wrap" data-lightbox data-title="監察院彈劾案文【公布版】：立案調查直接採用媒體與記者會不實指控文詞">
+          <img src="圖片5.jpg" alt="監察院彈劾案文公布版截圖，螢光筆標註據悉某名學生因不堪學校師長羞辱恐嚇而跳樓輕生等不實媒體說法" onerror="this.onerror=null;this.src='https://placehold.co/720x960/F4F1EA/5E5A53?text=%E8%AB%8B%E6%94%BE%E5%85%A5%E5%9C%96%E7%89%87+%E5%9C%96%E7%89%875.jpg';">
+          <span class="zoom-pill">🔍 點擊放大檢視全文</span>
+        </div>
+        <figcaption class="impeach-doc-note">
+          <strong>監察院彈劾案文【公布版】截圖：</strong>螢光筆標註處可見監察院立案時直接引用媒體與記者會未經司法證實之單方說法。
+        </figcaption>
+      </figure>
+
+      <div class="impeach-points">
+        <article class="impeach-point">
+          <h3>一、先入為主的立案心證，無視司法調查成果</h3>
+          <p>監察院立案時直接採用記者會指控文詞，卻對地檢署 107 偵 1818 號、107 偵續 260 號不起訴處分書所調查之客觀通聯、監視器及致命家庭爭吵置若罔聞。</p>
+        </article>
+
+        <article class="impeach-point">
+          <h3>二、將行政技術瑕疵無限上綱為逼死學生之惡行</h3>
+          <p>彈劾理由著眼於：性平會引用教育部研習範本簽立「暫不申請調查通知書」、會議紀錄於甲生輕生後陳核、組織章程報備 21 人與 13 人之行政失誤。這些屬於行政文書作業瑕疵，根本無關故意戕害學生。</p>
+        </article>
+
+        <article class="impeach-point">
+          <h3>三、教育局原已變更處分為申誡 2 次，監委因輿論政治操作重啟彈劾</h3>
+          <p>朱校長針對最初教育局核定之記過 1 次提出申訴，教育局校長成績考核會於 109 年 1 月重新審議，已決議變更為「申誡 2 次」。監委在事隔多年後仍執意於 111 年通過彈劾，純係順應民代與民間團體之政治壓力。</p>
+        </article>
+      </div>
+    </div>
   </div>
- </div>
 </section>
 
-<section class="section" id="documents">
- <div class="container">
-  <div class="section-head"><div class="kicker">PRIMARY DOCUMENTS</div><h2>三份檢察機關處分書</h2><p>點選各項資料，即可開啟同一網站目錄中的對應 HTML 文件。</p><div class="ornament"><span>◆</span></div></div>
-  <div class="doclist">
-   <a class="doc" href="1.html"><span class="docnum">A</span><span><h3>士林地方檢察署不起訴處分書</h3><p>107 年度偵字第 1818 號</p></span><span class="doclink">閱讀原文 ↗</span></a>
-   <a class="doc" href="2.html"><span class="docnum">C</span><span><h3>士林地方檢察署不起訴處分書</h3><p>107 年度偵續字第 260 號</p></span><span class="doclink">閱讀原文 ↗</span></a>
-   <a class="doc" href="3.html"><span class="docnum">D</span><span><h3>臺灣高等檢察署處分書</h3><p>109 年度上聲議字第 1567 號｜109 年 5 月 15 日</p></span><span class="doclink">閱讀原文 ↗</span></a>
+<!-- =========================================
+     案件重要脈絡時間軸
+     ========================================= -->
+<section class="section" id="timeline">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">TIMELINE</div>
+      <h2>案件重要脈絡</h2>
+      <p>依各階段司法與行政程序年份及案號編排，完整對照事件演變。</p>
+      <div class="ornament"><span>◆</span></div>
+    </div>
+    <div class="timeline">
+      <div class="event"><time>105 年 12 月</time><h3>學生返家與母親爭吵後發生憾事</h3><p>事件發生後，家長與人本基金會召開記者會，引發校園管教與責任歸屬爭議。</p></div>
+      <div class="event"><time>107 年度</time><h3>士林地方檢察署兩度偵查不起訴</h3><p>經 107 年度偵字第 1818 號及 107 年度偵續字第 260 號實地查證，均認定無證據顯示校方違法，為不起訴處分。</p></div>
+      <div class="event"><time>109 年度</time><h3>臺灣高等檢察署駁回再議</h3><p>109 年度上聲議字第 1567 號處分書再度確認最終刺激來自母親，朱校長未有直接往來接觸、全然無關；同年 1 月教育局申訴後變更為申誡 2 次。</p></div>
+      <div class="event"><time>111 年度</time><h3>監委彈劾與懲戒法院第一審</h3><p>監委通過彈劾移送懲戒，懲戒法院作成 111 年度澄字第 5 號判決，當事人就其中十三項事實認定提出詳盡澄清。</p></div>
+      <div class="event"><time>113 年度</time><h3>懲戒法院上訴審與教評會爭議</h3><p>113 年度澄上字第 1 號判決作成；校方教評會 7 次決議不同意停聘，最終遭教育局公文施壓更改決議。</p></div>
+    </div>
   </div>
-  <div class="callout">重要閱讀說明：刑事偵查處分與公務員懲戒屬不同法律程序；不起訴處分不當然等於免除其他程序的責任。本頁呈現文件所提出的觀點，讀者宜比對各份處分書與判決全文。</div>
- </div>
 </section>
 
+<!-- =========================================
+     懲戒法院 13 項謬誤判決
+     ========================================= -->
 <section class="section soft" id="issues">
- <div class="container">
-  <div class="section-head"><div class="kicker">THIRTEEN ISSUES</div><h2>懲戒判決十三項爭議</h2><p>依文件原有章節，摘要呈現「判決所認定的問題」與「文件提出的事實真相／不同意見」。點選即可展開內容。</p><div class="ornament"><span>◆</span></div></div>
-  <div class="issuegrid">
-   <details class="issue"><summary><span class="issue-no">01</span>性平會組織章程未經校務會議議決</summary><div class="issue-body"><strong>判決所認定的問題：</strong>106 學年度性平會組織章程未經校務會議議決，構成行政程序缺失。<p><strong>文件提出的說明：</strong>當事人表示自 104 學年度就任後，未曾核定修改章程；並主張應釐清章程未變更時，是否仍有每年重新提會審議的法令要求。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">02</span>章程委員 21 人與實際陳報 13 人</summary><div class="issue-body"><strong>判決所認定的問題：</strong>章程記載 21 人，實際向教育局報備者為 13 人。<p><strong>文件提出的說明：</strong>當事人表示 21 人資料是未經核定的草稿，正式簽章核定、報備名單及歷年開會通知與簽到紀錄均為 13 人。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">03</span>性平會會議紀錄於學生事件後完成陳核</summary><div class="issue-body"><strong>判決所認定的問題：</strong>會議紀錄遲至學生事件後才完成陳核，據此認定行政監督責任有缺失。<p><strong>文件提出的說明：</strong>當事人表示初稿曾因內容不完整退回修正，後續並親自協助處理；主張應區分文書完成時間與是否已盡合理監督義務。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">04</span>初步了解是否已構成正式調查</summary><div class="issue-body"><strong>判決所認定的問題：</strong>性平會已實質調查，卻未組成調查小組或提出書面報告。<p><strong>文件提出的說明：</strong>當事人主張當時是初步了解，並非正式調查；是否組成調查小組，是委員共同討論形成的決議。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">05</span>「暫予存記」的性質與法律效果</summary><div class="issue-body"><strong>判決所認定的問題：</strong>性平會無學生懲處權限，卻決議暫予存記。<p><strong>文件提出的說明：</strong>當事人表示「存記」在當時校務語境是記錄違規情形、暫不正式懲處，並以輔導教育協助改善，應釐清其實際法律效果。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">06</span>會議中言論的內容與語境</summary><div class="issue-body"><strong>判決所認定的問題：</strong>認為當事人曾發表「又是孩子在騙大人」等不當言論。<p><strong>文件提出的說明：</strong>當事人否認判決呈現的完整語句，表示當時是低聲自語表達驚訝與疑問，主張應依完整語境判斷。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">07</span>七項措施是懲處或輔導保護</summary><div class="issue-body"><strong>判決所認定的問題：</strong>學校於性平會後實施抽離班級、假日禁足等七項措施，程序及時間受到質疑。<p><strong>文件提出的說明：</strong>當事人主張性平會並未決議懲處，措施是輔導團隊與家長溝通後採取；應逐項檢視目的、依據、必要性及比例原則。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">08</span>生教組長遴用與督導責任</summary><div class="issue-body"><strong>判決所認定的問題：</strong>生教組長管教方式曾被要求調整，校長仍持續遴用。<p><strong>文件提出的說明：</strong>當事人表示曾提醒並要求改善，認為尚有改善空間的行政作法，應與已構成違法失職有所區別。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">09</span>「暫時不申請調查通知書」的規範依據</summary><div class="issue-body"><strong>判決所認定的問題：</strong>生教組長自行製作並提供家長通知書。<p><strong>文件提出的說明：</strong>當事人指出教育部函釋使用「避免」一詞，主張應依函釋全文及當時法令，判斷其是否具有全面禁止提供文件的法律效果。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">10</span>不起訴處分與行政懲戒責任</summary><div class="issue-body"><strong>判決所認定的問題：</strong>刑事不起訴與行政懲戒責任屬不同事項。<p><strong>文件提出的說明：</strong>當事人並非主張不起訴即可免除懲戒責任，而是認為檢察機關調查取得的有利事證，也應納入整體證據評價，並說明採納與否。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">11</span>學生轉銜資訊與三級輔導聯繫</summary><div class="issue-body"><strong>判決所認定的問題：</strong>認為學校未及時聯繫相關單位提供三級輔導。<p><strong>文件提出的說明：</strong>當事人表示家長提供的資訊及轉銜資料有限，學校仍安排認輔教師、關懷追蹤、協助就醫並召開個案會議；主張應依當時實際掌握資訊判斷。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">12</span>一般性平研習與專業案件訓練</summary><div class="issue-body"><strong>判決所認定的問題：</strong>校長曾接受性平教育課程，應具備相關基本職能。<p><strong>文件提出的說明：</strong>當事人表示曾參與推廣研習，但未接受完整案件調查處理流程訓練，主張兩種訓練性質不同。</p></div></details>
-   <details class="issue"><summary><span class="issue-no">13</span>有利證據及關鍵證人的調查</summary><div class="issue-body"><strong>審理爭議：</strong>當事人認為法院未充分調查有利書信及相關證人。<p><strong>文件提出的說明：</strong>文件提出四項待釐清事項：是否曾指示提供通知書、七項措施是否為性平會決議、是否曾當面斥責學生，以及措施究竟屬懲處或個案輔導保護。</p></div></details>
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">THIRTEEN ISSUES</div>
+      <h2>懲戒法院 13 項謬誤判決</h2>
+      <p>逐項對照「判決所認定的問題」與「事實真相說明」，點選各項標題即可展開完整內容。</p>
+      <div class="ornament"><span>◆</span></div>
+    </div>
+
+    <div class="case-pills">
+      <span class="case-pill">1、111 年度澄字第 5 號</span>
+      <span class="case-pill">2、113 年度澄上字第 1 號</span>
+    </div>
+
+    <div class="issue-controls">
+      <button type="button" class="issue-ctrl-btn" id="expandAllBtn">全部展開</button>
+      <button type="button" class="issue-ctrl-btn" id="collapseAllBtn">全部收合</button>
+    </div>
+
+    <div class="issuegrid">
+      <details class="issue">
+        <summary><span class="issue-no">01</span>性平會組織章程於 106 學年度未經校務會議議決</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>第一審判決認為，學校性平會組織章程於 106 學年度未經校務會議議決，構成相關行政程序上的缺失。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>當事人自 104 學年度就任校長以來，從未核定修改性平會組織章程內容。</p>
+          <p>查閱當時性平會組織章程相關法令及函釋，並未發現有明文規定組織章程每年均須重新提經校務會議審議通過。若章程內容並無變更，是否仍有每年重新提經校務會議審議之必要，即直接認定校長有行政違失。</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">02</span>性平會組織章程規定委員 21 人，實際陳報教育局卻為 13 人</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>性平會組織章程規定委員人數為 21 人，學校實際向教育局報備者卻為 13 人，惟法院對於相關事證及當事人提出的說明未予採信。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>當事人於 104 學年度就任校長後，學校性平會實際組織委員均為 13 人。</p>
+          <p>當時學務主任提供督學的資料，係臨時取自生教組長電腦中尚未經核定的草稿檔案，並非校長正式核定的組織名單。當事人實際簽章核定並陳報教育局的委員名單均為 13 人。歷年性平會開會通知及簽到紀錄，亦可相互印證委員實際編制為 13 人。</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">03</span>性平會會議紀錄遲至學生甲輕生後（12月7日）始完成陳核</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>第一審判決認為，性平會會議紀錄遲至學生甲輕生後才完成陳核，據此認定校長未善盡行政監督責任。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>當次性平會議結束後，學務處幹事即著手製作會議紀錄，惟因初稿內容尚有不完整之處，經校長退回修正。後續因紀錄製作及修正作業未能如期完成，最後由校長親自協助處理，始完成陳核程序。</p>
+          <p>此一過程顯示，校長並非對文書作業置之不理，而是曾實際介入督促及協助完成。行政責任之認定，應依個案實際情節、職務權責及違失程度審慎衡量，會議紀錄完成時間與校長是否已盡合理監督義務，應屬不同層次的判斷。</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">04</span>性平會已實質調查學生甲性平事件，卻決議不組調查小組</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>第一審判決認為，性平會已實質調查學生甲性平事件，卻違規決議不組調查小組，且未依規定提出書面調查報告，或於會議紀錄記載相關應報告事項。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>當次性平會議中，委員所進行的係針對事件內容的「初步了解」，並非已經進入正式調查程序。</p>
+          <p>校長僅為性平會委員之一，是否組成調查小組，係經性平會委員共同討論形成之決議，並非校長個人單獨決定。將會議中針對事件所進行的初步了解，直接認定為已進入正式調查程序，兩者在法律性質上顯然有所不同。</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">05</span>性平會無懲罰學生權限，卻決議對學生甲「暫予存記」</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>第一審判決認為，性平會無權對學生作成懲處決議，卻違規決議對學生甲暫予存記，而當事人未加以制止及糾正。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>所謂「存記」，依當時學校實際運作及使用語境，係指對學生違規情形予以紀錄，並暫不進行正式懲處，而以輔導及教育方式協助學生改善，並非當然等同正式獎懲程序中的懲處措施。</p>
+          <p>因此，法院若將「存記」直接認定為性平會違法行使學生懲處權限，應進一步釐清該用語在當時學校行政實務中的實際意義及法律效果。</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">06</span>未經認定事實前，於會議中發表「又是孩子在騙大人」等不當言論</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>第一審判決認為，當事人在尚未認定事件事實前，即於性平會議中發表「又是孩子在騙大人」等不當言論。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>當事人當時係性平會委員之一，依法具有參與討論及表達意見之權利。對於學生甲向家長所述「可以看到女生裸體」之內容，當事人當時係基於對事件內容的驚訝，以低聲自語方式表達個人疑問，並非判決所呈現之「又是孩子在騙大人」一語，兩者在語意及表達態度上有所差異。</p>
+          <p>委員於會議中表達個人意見是否構成違失，仍應依具體發言內容、語境及相關法令規定判斷，而非僅憑片段言詞即認定具有重大違失。</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">07</span>性平會後未經法定程序，對學生甲實施抽離班級、假日禁足等 7 項措施</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>第一審判決認為，學校於性平會後未經法定程序，即對學生甲實施抽離班級、假日禁足等 7 項處置，且抽離班級時間過久，不符合教育原則。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>性平會自始至終並未決議對學生甲實施任何懲處。所謂 7 項措施，係學校輔導團隊與家長溝通後，依個案當時實際情況所採取之輔導及保護措施，並非性平會所決議之學生懲處。</p>
+          <p>相關措施包括抽離班級、家長接送、調整社團活動等，其目的在於兼顧相關學生之受教權、校園安全及個案輔導需求，並經家長溝通後採取，應分別檢視其法令依據、必要性與比例原則，不能概括認定為違法懲處。</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">08</span>生教組長管教方式多次被要求調整，卻仍持續遴用擔任生教組長</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>第一審判決認為，生教組長管教方式曾多次被要求調整，校長卻仍持續遴用其擔任生教組長，構成監督不周。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>生教組長當時的管教方式，雖有部分作法尚待調整及改善，但依當時實際情況，尚無具體事證足以認定其已構成違法失職。</p>
+          <p>校長於發現相關管教方式有待改善時，亦曾予以提醒及要求調整，後續並逐漸改善。行政管理上，採取提醒、要求改進及持續督導，與直接認定其違法失職應有所區別。僅因管教方式未臻完善即認定校長構成重大監督疏失，是否符合比例原則？</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">09</span>生教組長自行創設提供予家長之「暫時不申請調查通知書」</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>第一審判決認為，生教組長自行創設並提供家長「暫時不申請調查通知書」，有違反性平事件處理規範之情形。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>當時教育部相關函釋所使用之文字，係提醒學校「避免」要求當事人簽署不申請調查文件，是否具有全面禁止提供相關文件之法律效果，仍應依函釋全文及當時法令規定判斷。法院將提供文件的行為直接認定為違法，是否符合當時函釋之規範意旨及具體事實？</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">10</span>檢察官不起訴處分與校長應負之行政懲戒責任係屬二事</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>第一審判決認為，檢察官不起訴處分與校長應負之行政懲戒責任係屬二事，不足作為有利於當事人之依據。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>當事人並非主張刑事不起訴即可當然免除行政懲戒責任，而是認為檢察機關所調查取得之有利事證，應納入懲戒案件的整體證據評價。</p>
+          <p>檢察官及高等檢察署曾就學校所採取之輔導及保護措施是否符合輔導法規進行查證，尤其高檢署處分書已就學校措施及其權衡考量有所論述，法院理應具體說明採納或不採納之理由。</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">11</span>學生甲於國小即有妥瑞氏症及過動症並經轉銜通報，學校未即時聯繫提供三級輔導</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>第一審判決認為，學生甲於國小階段即有妥瑞氏症及過動症並經轉銜通報，學校獲知相關資料後卻未即時聯繫相關單位提供三級輔導，遲至學生甲出現自殺傾向後才召開個案會議，顯示輔導機制橫向聯繫不足，校長負有監督不周之責。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>依據教育局相關報告及學生轉銜通報資料，家長當時對於學生相關身心狀況及後續特教服務需求，並未完整提供相關資訊，轉銜資料亦記載家長「未明確表達意願」。當時國中導師所掌握的資訊主要為「僅有妥瑞氏症」，並未獲得過動症等完整資訊。</p>
+          <p>在當時掌握的資訊下，校長即召集學務及輔導人員，安排認輔教師、啟動輔導關懷與追蹤機制，並協助尋求醫療資源；學生甲輕生當日中午，校長仍曾親自召開個案會議研商輔導事宜。不能推論國中校長已知悉全部病況並認定未盡監督責任。</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">12</span>校長曾接受性平教育相關課程訓練，應具備知曉性平法規之基本職能</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題</div>
+          <p>第一審判決認為，校長曾接受性平教育相關課程訓練，應具備知曉性平法規之基本職能，因此當事人所稱未受相關訓練及僅負責指揮程序等說法，不足採信。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>當事人過去僅參加性平教育相關推廣研習，並未接受完整且專業之性平案件處理流程訓練。「一般性平教育推廣研習」與「實際案件調查、處理程序之專業訓練」兩者性質並不相同。</p>
+          <p>法院在判斷校長是否具備相關專業能力及是否存在重大監督疏失時，應區分一般教育推廣課程與專業案件處理訓練，而非逕予推論。</p>
+        </div>
+      </details>
+
+      <details class="issue">
+        <summary><span class="issue-no">13</span>法院未充分調查有利書信及相關證人，影響重要事實之釐清</summary>
+        <div class="issue-body">
+          <div class="issue-label">判決所認定的問題及審理爭議</div>
+          <p>當事人認為，第一審審理過程中，法院對於當事人提出之有利書信及相關證據未充分調查及評價，且駁回當事人傳喚相關證人之聲請，導致若干重要爭議事實未能獲得充分釐清。</p>
+          <div class="issue-label truth">事實真相</div>
+          <p>朱毋我校長曾聲請傳喚相關重要關鍵證人，以釐清下列重要事實，卻遭懲戒法官拒絕：</p>
+          <ol>
+            <li>朱毋我校長是否曾指示提供「暫時不申請調查通知書」。</li>
+            <li>性平會是否曾決議實施所謂 7 項處置措施。</li>
+            <li>朱毋我校長是否曾當面對學生甲作出判決所認定之斥責言論。</li>
+            <li>所謂 7 項措施究竟是性平會決議之懲處，或是輔導團隊與家長溝通後所採取之個案輔導及保護措施。</li>
+          </ol>
+        </div>
+      </details>
+    </div>
   </div>
- </div>
 </section>
 
+<!-- =========================================
+     影音說明
+     ========================================= -->
 <section class="section" id="media">
- <div class="container">
-  <div class="panel">
-   <div><div class="kicker" style="color:#D9B49C">VIDEO & FURTHER INFORMATION</div><h2 style="margin:8px 0 10px;color:#F8F5EF">影音說明</h2><p>前往相關影音頻道，了解當事人對事件經過及資料的進一步說明。建議搭配本頁所列司法文書交叉閱讀。</p></div>
-   <a class="btn" href="https://youtube.com/channel/UCyUEMS1bfL59_pFLlleUZZg?si=cUS6a-pYydsMBfI7" target="_blank" rel="noopener noreferrer">前往 YouTube 頻道 ↗</a>
+  <div class="container">
+    <div class="panel">
+      <div>
+        <div class="kicker" style="color:#E7C3AA">VIDEO &amp; FURTHER INFORMATION</div>
+        <h2 style="margin:8px 0 10px;color:#F8F5EF">影音說明：《真相－孩子怎麼死的》</h2>
+        <p>前往相關影音頻道，了解當事人對事件經過及資料的進一步說明。建議搭配本頁所列三份檢察官不起訴處分書原文交叉閱讀。</p>
+      </div>
+      <a class="btn" href="https://youtube.com/channel/UCyUEMS1bfL59_pFLlleUZZg?si=cUS6a-pYydsMBfI7" target="_blank" rel="noopener noreferrer">前往 YouTube 頻道 ↗</a>
+    </div>
+    <div class="ornament"><span>◆</span></div>
+    <p class="quote">讓資料回到原貌，讓每一項主張都能被檢視；理解爭議，從完整脈絡開始。</p>
   </div>
-  <div class="ornament"><span>◆</span></div>
-  <p class="quote">讓資料回到原貌，讓每一項主張都能被檢視；理解爭議，從完整脈絡開始。</p>
- </div>
 </section>
+
 </main>
+
+<!-- 頁尾 -->
 <footer class="footer">
- <div class="container">
-  <div class="footerrow">
-   <a class="logo" href="#home">朱毋我校長沉冤真相<small>DOCUMENTS · CONTEXT · CLARIFICATION</small></a>
-   <p>本網站依據提供之文件整理案件資料及當事人觀點。頁面摘要不取代正式司法文書、行政公文或法律意見；對於爭議事實與法律評價，請以原始資料全文及有權機關正式文件為準。涉及未成年人及其他個人之資訊，請尊重隱私。</p>
+  <div class="container">
+    <div class="footerrow">
+      <a class="logo" href="https://sites.google.com/view/jacksonclarify/6%E6%87%B2%E6%88%92%E6%B3%95%E9%99%A2%E5%88%A4%E6%B1%BA%E7%88%AD%E9%BB%9E" target="_blank" rel="noopener noreferrer">
+        <span class="logo-main-row">朱毋我校長沉冤真相<span class="click-me-pill">點我 ↗</span></span>
+        <small>DOCUMENTS · CONTEXT · CLARIFICATION</small>
+      </a>
+      <p>本網站依據提供之文件整理案件資料及當事人觀點。頁面摘要不取代正式司法文書、行政公文或法律意見；對於爭議事實與法律評價，請以原始資料全文及有權機關正式文件為準。涉及未成年人及其他個人之資訊，請尊重隱私。</p>
+    </div>
+    <div class="copyright">© 2026 朱毋我校長沉冤真相｜資料整理與公開說明</div>
   </div>
-  <div class="copyright">© 2026 朱毋我校長沉冤真相｜資料整理與公開說明</div>
- </div>
 </footer>
+
 <a class="top" href="#home" aria-label="回到頁首">↑</a>
+
+<!-- 圖片放大燈箱 Modal -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+  <div class="lightbox-inner">
+    <div class="lightbox-header">
+      <div class="lightbox-title" id="lightboxTitle">文件影本檢視</div>
+      <button type="button" class="lightbox-close" id="lightboxClose">關閉 ✕</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="放大檢視文件圖片">
+    </div>
+  </div>
+</div>
+
 <script>
-const menu=document.getElementById('menu');
-const links=document.getElementById('navlinks');
-menu.addEventListener('click',()=>{const opened=links.classList.toggle('show');menu.setAttribute('aria-expanded',String(opened));});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('show');menu.setAttribute('aria-expanded','false');}));
+(function () {
+  try {
+    // 行動裝置選單切換
+    const menu = document.getElementById('menu');
+    const links = document.getElementById('navlinks');
+    if (menu && links) {
+      menu.addEventListener('click', function () {
+        const opened = links.classList.toggle('show');
+        menu.setAttribute('aria-expanded', String(opened));
+      });
+      links.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          links.classList.remove('show');
+          menu.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // 十三項爭議全部展開 / 全部收合
+    const expandAllBtn = document.getElementById('expandAllBtn');
+    const collapseAllBtn = document.getElementById('collapseAllBtn');
+    const issues = document.querySelectorAll('details.issue');
+
+    if (expandAllBtn) {
+      expandAllBtn.addEventListener('click', function () {
+        issues.forEach(function (el) { el.open = true; });
+      });
+    }
+    if (collapseAllBtn) {
+      collapseAllBtn.addEventListener('click', function () {
+        issues.forEach(function (el) { el.open = false; });
+      });
+    }
+
+    // 佐證圖片點擊放大燈箱 (Lightbox)
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const triggers = document.querySelectorAll('[data-lightbox]');
+
+    function closeLightbox() {
+      if (lightbox) {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    triggers.forEach(function (wrap) {
+      wrap.addEventListener('click', function () {
+        const img = wrap.querySelector('img');
+        if (!img || !lightbox || !lightboxImg) return;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || '文件影本';
+        if (lightboxTitle) {
+          lightboxTitle.textContent = wrap.getAttribute('data-title') || '文件影本檢視';
+        }
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener('click', closeLightbox);
+    }
+    if (lightbox) {
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  } catch (err) {
+    console.error('初始化頁面互動功能時發生錯誤：', err);
+  }
+})();
 </script>
 </body>
 </html>
